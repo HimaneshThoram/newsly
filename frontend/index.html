@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Newsly — Demo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <div class="title">Newsly</div>
+          <div class="tiny">Your demo news reader</div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search headlines..." />
+      </div>
+
+      <!-- Optional welcome badge (populated by script when logged-in) -->
+      <div class="header-actions" style="display:flex;align-items:center;gap:12px">
+        <span id="userBadge" style="display:none;margin-left:8px;font-weight:600;color:var(--muted)"></span>
+
+        <!-- Header login button (will be hidden on sign-in) -->
+        <button id="loginBtnHeader" class="btn login-btn header" onclick="location.href='login.html'">Login</button>
+      </div>
+    </header>
+
+    <!-- Nav -->
+    <nav class="top-nav" aria-label="Primary navigation">
+      <div class="nav-links" role="navigation" aria-label="Sections">
+        <a href="#" id="nav-home">Home</a>
+        <a href="#" id="nav-trending">Trending</a>
+        <a href="#" id="nav-bookmarks">Bookmarks</a>
+        <a href="#" id="nav-profile">Profile</a>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="content">
+      <div class="column-main">
+        <div id="categoryStrip" aria-hidden="false">
+          <div class="chip active" data-cat="All">All</div>
+          <div class="chip" data-cat="Tech">Tech</div>
+          <div class="chip" data-cat="Sports">Sports</div>
+          <div class="chip" data-cat="Entertainment">Entertainment</div>
+          <div class="chip" data-cat="Business">Business</div>
+        </div>
+
+        <section id="feed" class="feed" aria-live="polite" aria-busy="false">
+          <!-- cards injected here -->
+        </section>
+
+        <div id="sentinel" class="tiny" style="text-align:center;margin-top:12px">Loading more stories...</div>
+      </div>
+
+      <aside class="sidebar" aria-label="Sidebar">
+        <div style="font-weight:700;margin-bottom:8px">Today</div>
+        <div class="tiny" style="color:var(--muted)">A small demo sidebar. Bookmarks are stored in local browser
+          storage.</div>
+        <hr style="margin:12px 0;border:0;border-top:1px solid #f1f5f9" />
+        <div style="font-weight:700">Saved count</div>
+        <div id="savedCount" class="tiny" style="margin-top:6px;color:var(--muted)">0 saved</div>
+
+        <!-- Sidebar login button (will be hidden on sign-in) -->
+        <div style="margin-top:12px">
+          <button id="loginBtnSidebar" class="btn login-btn sidebar" onclick="location.href='login.html'">Login</button>
+          <a href="save.html" class="btn" style="margin-left:8px">Open saved page</a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal (article preview) -->
+  <div id="modalOverlay" aria-hidden="true">
+    <div id="modal" role="dialog" aria-labelledby="modalHeadline" aria-modal="true">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <img id="modalThumb" src="" alt="thumb" />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div id="modalHeadline" style="font-weight:700;font-size:18px"></div>
+            <div id="modalSource" class="tiny" style="margin-top:6px;color:var(--muted)"></div>
+          </div>
+          <button id="modalClose">Close</button>
+        </div>
+
+        <div id="modalMeta" class="tiny" style="color:var(--muted)"></div>
+        <div id="modalBadges" style="display:flex;gap:8px"></div>
+        <div id="modalSummary" style="margin-top:8px;color:var(--muted);white-space:pre-wrap"></div>
+        <p id="aiSummary" class="ai-summary"></p>
+
+        <div id="modalActions" style="margin-top:12px;display:flex;gap:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- to top button -->
+  <button id="toTop">↑</button>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

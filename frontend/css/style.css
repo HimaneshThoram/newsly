@@ -1,0 +1,113 @@
+/* ---------- Base / Variables ---------- */
+:root{
+  --bg:#fbfdff;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --text:#0f172a;
+  --primary:#0f63ff;
+  --glass:rgba(255,255,255,0.6);
+  --radius:14px;
+}
+html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+body{background:linear-gradient(180deg,#f7fbff, #ffffff);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding:24px;}
+.app{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:18px;}
+
+/* ---------- Header ---------- */
+header.app-header{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.brand{display:flex;align-items:center;gap:12px;}
+.logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(180deg,var(--primary),#3aa0ff);display:grid;place-items:center;color:white;font-weight:700;font-size:18px;}
+.title{font-weight:700;font-size:18px}
+.search-wrap{flex:1;display:flex;justify-content:flex-end}
+#search{width:360px;max-width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(15,24,39,0.06);outline:none;transition:all 0.2s ease;background:var(--card)}
+#search:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,99,255,0.1)}
+
+/* ---------- Nav ---------- */
+nav.top-nav{display:flex;align-items:center;gap:14px;background:transparent;padding:8px 0}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-links a{padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600}
+.nav-links a.nav-active{color:var(--primary);background:rgba(15,99,255,0.06);box-shadow:0 6px 18px rgba(15,99,255,0.06);font-weight:700}
+
+/* ---------- Layout ---------- */
+main.content{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.column-main{background:transparent}
+aside.sidebar{position:sticky;top:24px;border-radius:12px;padding:16px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 6px 18px rgba(15,24,39,0.04);height:fit-content}
+
+/* ---------- Category chips ---------- */
+#categoryStrip{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.chip{padding:8px 12px;border-radius:999px;background:#f3f6ff;border:1px solid rgba(15,24,39,0.03);cursor:pointer;font-weight:600;color:var(--muted);transition:all 0.2s ease}
+.chip:hover{background:rgba(15,99,255,0.08);transform:translateY(-1px)}
+.chip.active{background:linear-gradient(90deg,#f0f6ff,#ffffff);color:var(--primary);box-shadow:0 6px 18px rgba(15,99,255,0.03)}
+
+/* ---------- Feed / Card ---------- */
+.feed{display:flex;flex-direction:column;gap:12px}
+.card{display:flex;gap:12px;background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(15,24,39,0.04);align-items:flex-start;transition:transform 0.2s ease,box-shadow 0.2s ease;cursor:pointer}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,24,39,0.08)}
+.card img.thumb{width:160px;height:106px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.card .content{flex:1}
+.title-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.headline{margin:0;font-size:16px}
+.summary{margin:8px 0;color:var(--muted);font-size:14px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.source-logo{width:40px;height:40px;border-radius:8px;object-fit:cover}
+.source-name{font-weight:700}
+.tiny{font-size:12px;color:var(--muted)}
+.badges{display:flex;gap:6px;align-items:center}
+.badge{padding:6px 8px;border-radius:999px;background:#f4f6fb;font-weight:700;font-size:12px}
+.sent-positive{background:rgba(34,197,94,0.12);color:#166534}
+.sent-negative{background:rgba(239,68,68,0.10);color:#991b1b}
+.sent-neutral{background:rgba(250,204,21,0.08);color:#92400e}
+.badge.confidence{font-weight:600;opacity:0.9}
+.paywall{font-size:12px;color:#7c3aed;font-weight:700;padding:6px 8px;border-radius:8px;background:rgba(124,58,237,0.06)}
+
+/* ---------- Action bar ---------- */
+.action-bar{display:flex;gap:8px;margin-top:10px}
+.action{padding:8px 10px;border-radius:10px;border:1px solid rgba(15,24,39,0.03);background:transparent;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s ease}
+.action:hover{background:rgba(15,99,255,0.06);transform:translateY(-1px)}
+.action span:last-child{font-size:13px}
+.action.saved{opacity:0.95;background:rgba(23,179,163,0.06)}
+.action.saved:hover{background:rgba(23,179,163,0.12)}
+
+/* ---------- Modal ---------- */
+#modalOverlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60;padding:24px}
+#modal{width:min(900px,98%);background:#fff;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:300px 1fr;gap:14px;padding:18px;box-shadow:0 30px 80px rgba(2,6,23,0.5)}
+#modalThumb{width:100%;height:100%;object-fit:cover;border-radius:8px}
+#modalClose{position:absolute;right:26px;top:24px;background:#fff;border-radius:8px;padding:6px 8px;border:0;cursor:pointer}
+
+/* ---------- AI Summary ---------- */
+.ai-summary{margin-top:12px;padding:12px;background:linear-gradient(135deg,#f8fafc,#e0f2fe);border-radius:10px;border-left:4px solid var(--primary);font-size:14px;line-height:1.5;color:var(--text)}
+
+/* ---------- To top button ---------- */
+#toTop{position:fixed;right:28px;bottom:28px;background:var(--primary);color:white;padding:12px;border-radius:12px;box-shadow:0 8px 30px rgba(15,63,255,0.12);border:0;cursor:pointer;display:none;z-index:40}
+#toTop.show{display:block}
+
+/* ---------- Sidebar small elements ---------- */
+.btn{padding:8px 10px;border-radius:8px;border:1px solid rgba(15,24,39,0.04);cursor:pointer;background:transparent}
+.btn.primary{background:var(--primary);color:white;border:0}
+.btn.ghost{background:transparent}
+
+/* Responsive */
+@media (max-width:900px){
+  main.content{grid-template-columns:1fr}
+  .card img.thumb{display:none}
+  #search{width:220px}
+  aside.sidebar{display:none}
+  #modal{grid-template-columns:1fr}
+}
+
+/* Small additions from patch */
+.nav-links a { transition: all .18s ease; }
+.action.saved { transition: transform .12s ease; }
+
+/* classes used by login UI toggling (safe no-op if not present) */
+.login-btn { transition: opacity .12s ease; }
+/* auth UI small helpers (non-invasive) */
+.login-btn { transition: opacity .12s ease; }
+#userBadge { font-weight:600; color:var(--muted); display:inline-block; margin-left:8px; }
+
+/* ensure hiding doesn't cause layout jump if you used inline-flex containers */
+.header-actions { display:flex; align-items:center; gap:12px; }
+/* --- auth UI helpers (non-invasive) --- */
+.login-btn, .login-btn-top, .btn-login { transition: opacity .12s ease; }
+#userBadge { font-weight:600; color:var(--muted); display:inline-block; margin-left:8px; }
+.header-actions { display:flex; align-items:center; gap:12px; }
+  

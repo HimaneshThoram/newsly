@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Profile — Newsly</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-card {
+            max-width: 520px;
+            margin: 48px auto;
+            padding: 20px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .06)
+        }
+
+        .profile-row {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700
+        }
+
+        .meta {
+            color: var(--muted)
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="profile-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <h2 style="margin:0">Your profile</h2>
+                <button id="backHome" class="btn ghost">← Home</button>
+            </div>
+
+            <div class="profile-row">
+                <div id="avatar" class="avatar">U</div>
+                <div>
+                    <div id="userName" style="font-weight:700">User</div>
+                    <div id="userEmail" class="meta">email@example.com</div>
+                </div>
+            </div>
+
+            <hr style="margin:18px 0;border:0;border-top:1px solid #f1f5f9" />
+
+            <div style="display:flex;gap:8px">
+                <button id="logoutBtn" class="btn primary">Logout</button>
+                <a href="save.html" class="btn">View saved</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const CUR_KEY = "newsly_current_user";
+            const TOKEN_KEY = "newsly_jwt_token";
+
+            function getLocalUser() {
+                try {
+                    const u = localStorage.getItem(CUR_KEY);
+                    return u ? JSON.parse(u) : null;
+                } catch (e) { return null; }
+            }
+
+            async function render() {
+                const localUser = getLocalUser();
+                const token = localStorage.getItem(TOKEN_KEY);
+
+                // If there's a token, attempt to verify it with the backend
+                if (token) {
+                    try {
+                        const res = await fetch('http://localhost:3000/api/verify', {
+                            method: 'GET',
+                            headers: { 'Authorization': 'Bearer ' + token }
+                        });
+
+                        if (res.ok) {
+                            const json = await res.json();
+                            const user = json.user || localUser || {};
+                            showUser(user);
+                            return;
+                        } else {
+                            // Token invalid or expired — remove it and fall back to local user (if any)
+                            localStorage.removeItem(TOKEN_KEY);
+                            console.warn('Token verify failed', res.status);
+                        }
+                    } catch (err) {
+                        console.error('Profile fetch error:', err);
+                        // Network failed — fall back to local user if present
+                    }
+                }
+
+                // No valid token — if local user exists, show it; otherwise redirect to login
+                if (localUser) {
+                    showUser(localUser);
+                } else {
+                    window.location.href = 'login.html';
+                }
+            }
+
+            function showUser(user) {
+                document.getElementById('userName').textContent = user.name || (user.email || 'User');
+                document.getElementById('userEmail').textContent = user.email || '';
+                const avatar = (user.name || user.email || 'U').trim().charAt(0).toUpperCase();
+                document.getElementById('avatar').textContent = avatar;
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                localStorage.removeItem(CUR_KEY);
+                localStorage.removeItem(TOKEN_KEY);
+                window.location.href = 'index.html';
+            });
+
+            document.getElementById('backHome').addEventListener('click', () => {
+                window.location.href = 'index.html';
+            });
+
+            render();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign up — Newsly</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <main class="page" role="main" aria-labelledby="signup-title">
+    <div class="card-wrap">
+      <div class="login-card" role="form" aria-labelledby="signup-title">
+        <header class="card-header">
+          <h1 id="signup-title" class="brand">Create account</h1>
+          <div class="accent"></div>
+        </header>
+
+        <form id="signupForm" class="login-form" autocomplete="on" novalidate onsubmit="return false;">
+          <label class="field"><span class="label-text">Full name</span><input id="name" class="input" type="text" required /></label>
+          <label class="field"><span class="label-text">Email</span><input id="email" class="input" type="email" required /></label>
+          <label class="field"><span class="label-text">Password</span><input id="password" class="input" type="password" required /></label>
+          <label class="field"><span class="label-text">Confirm</span><input id="confirm" class="input" type="password" required /></label>
+
+          <button id="createBtn" class="btn primary" type="button">Create account</button>
+          
+          <div class="divider">
+            <span>or</span>
+          </div>
+          
+          <button id="googleSignUpBtn" class="btn google" type="button">
+            <svg width="18" height="18" viewBox="0 0 18 18">
+              <path fill="#4285F4" d="M16.51 8H8.98v3h4.3c-.18 1-.74 1.48-1.6 2.04v2.01h2.6a7.8 7.8 0 0 0 2.38-5.88c0-.57-.06-1.13-.15-1.67z"/>
+              <path fill="#34A853" d="M8.98 17c2.16 0 3.97-.71 5.3-1.94l-2.6-2.01a4.8 4.8 0 0 1-7.18-2.54H1.83v2.07A8 8 0 0 0 8.98 17z"/>
+              <path fill="#FBBC05" d="M4.5 10.51a4.8 4.8 0 0 1 0-3.02V5.42H1.83a8 8 0 0 0 0 7.16l2.67-2.07z"/>
+              <path fill="#EA4335" d="M8.98 3.98c1.17 0 2.23.4 3.06 1.2l2.3-2.3A8 8 0 0 0 1.83 5.42L4.5 7.49a4.77 4.77 0 0 1 4.48-3.5z"/>
+            </svg>
+            Continue with Google
+          </button>
+          
+          <button type="button" class="btn ghost back" id="toLogin">Back to Login</button>
+          <div id="signupMsg" class="note" aria-live="polite" style="color:#b91c1c;"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      const CUR_KEY = "newsly_current_user";
+      const TOKEN_KEY = "newsly_jwt_token";
+
+      function saveCurrentUser(user, token) {
+        localStorage.setItem(CUR_KEY, JSON.stringify(user));
+        localStorage.setItem(TOKEN_KEY, token);
+      }
+
+      function getCurrentUser() {
+        try {
+          const user = localStorage.getItem(CUR_KEY);
+          const token = localStorage.getItem(TOKEN_KEY);
+          return user && token ? JSON.parse(user) : null;
+        } catch(e) {
+          return null;
+        }
+      }
+
+      document.getElementById("toLogin").addEventListener("click", ()=>location.href="login.html");
+
+      // Google Sign-Up
+      document.getElementById("googleSignUpBtn").addEventListener("click", () => {
+        window.location.href = "http://localhost:3000/auth/google";
+      });
+
+      document.getElementById("createBtn").addEventListener("click", async ()=>{
+        const msg = document.getElementById("signupMsg"); 
+        msg.textContent="";
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const pw = document.getElementById("password").value;
+        const cf = document.getElementById("confirm").value;
+        
+        if (!name||!email||!pw||!cf) { 
+          msg.textContent="All fields required."; 
+          return; 
+        }
+        if (pw.length < 6) { 
+          msg.textContent="Password must be at least 6 characters."; 
+          return; 
+        }
+        if (pw !== cf) { 
+          msg.textContent="Passwords do not match."; 
+          return; 
+        }
+
+        try {
+          const response = await fetch('http://localhost:3000/api/register', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ name, email, password: pw })
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            saveCurrentUser(data.user, data.token);
+            window.location.href = "index.html";
+          } else {
+            msg.textContent = data.message || "Registration failed.";
+          }
+        } catch (error) {
+          console.error('Registration error:', error);
+          msg.textContent = "Network error. Please try again.";
+        }
+      });
+
+      // redirect to index if already signed in
+      const currentUser = getCurrentUser();
+      if (currentUser && currentUser.email) {
+        window.location.href = "index.html";
+      }
+    })();
+  </script>
+</body>
+</html>
