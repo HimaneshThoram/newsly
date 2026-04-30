@@ -55,8 +55,8 @@ app.use(passport.session());
 // Log frontend path for debugging
 console.log('Frontend directory:', FRONTEND_DIR, 'exists=', fs.existsSync(FRONTEND_DIR));
 // API Keys
-const GNEWS_API_KEY = "c0436ae1180ae324e82f6a9fd0aed5c5";
-const GEMINI_API_KEY = "AIzaSyAYoIvCNlPSMWDIDbYixU4bAZu3V16eW-g";
+const GNEWS_API_KEY = "cxxx";
+const GEMINI_API_KEY = "xxx";
 
 const fetch = global.fetch;
 
